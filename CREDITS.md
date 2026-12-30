@@ -2,6 +2,8 @@
 
 **L1nD1N** directs the project and maintains this research repository. L1nD1N set the research scope, commissioned the collaborative investigation and controls decisions about distribution.
 
+**OpenAI Codex** is credited as AI co-author of both manuscripts.
+
 ## AI contributions
 
 | System | Contribution to this manuscript |

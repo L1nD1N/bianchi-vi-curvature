@@ -1,6 +1,8 @@
 # Past curvature limits and the Taub endpoint in exceptional vacuum Bianchi VI₋₁/₉
 
-L1nD1N · 30 December 2026 · Research manuscripts and verified Lean 4 proofs
+**L1nD1N** · **OpenAI Codex** (AI co-author)
+
+30 December 2026 · Research manuscripts and verified Lean 4 proofs
 
 [Lean](Proof/BianchiPast.lean) · [Verification](DEPENDENCIES.md) · [Prior work](PRIOR_ART.md) · [Contributions and rights](CREDITS.md)
 
