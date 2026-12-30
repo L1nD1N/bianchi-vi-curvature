@@ -1,0 +1,13 @@
+{
+  "tex_sha256": "d31e900da89699a03985f5889b0805bab6ec44a8d0167f6475294355a2840ea2",
+  "pdf_sha256": "6b6b7bb54603763140886f7d596e3c4e5706f156b4ca76f1e0d09af64935279e",
+  "compiler": "Tectonic 0.17.0",
+  "pages": 10,
+  "bookmarks": 10,
+  "links": 71,
+  "unresolved_references": 0,
+  "all_fonts_embedded": true,
+  "overfull_boxes": 0,
+  "missing_characters": 0,
+  "visual_review": "All ten pages rendered using Poppler and inspected."
+}

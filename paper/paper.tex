@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=26mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{26,53,79}
+\definecolor{link}{RGB}{17,91,101}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Past curvature limits and the Taub endpoint in exceptional vacuum Bianchi VI(-1/9)},pdfauthor={L1nD1N}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Past curvature limits in exceptional Bianchi $\VI$}}
+\fancyhead[R]{\small\color{ink}\textsc{L1nD1N}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\VI}{\mathrm{VI}_{-1/9}}
+\newcommand{\PW}{\mathcal P}
+\newcommand{\RT}{\mathrm{RT}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Om}{\omega}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\LP}[1]{\href{https://arxiv.org/pdf/2410.10375v3\#page=#1}{PDF p.~#1}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\DeclareMathOperator{\vol}{vol}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\textsc{Mathematical relativity \quad / \quad Research manuscript}}\\[14pt]
+  {\LARGE\color{ink}\bfseries Past curvature limits and the Taub endpoint\\[5pt]
+    in exceptional vacuum Bianchi $\VI$\par}
+  \vspace{12pt}
+  {\large L1nD1N}\\[3pt]
+  {\small 30 December 2026}
+\end{center}
+\begin{abstract}
+We study the real Kretschmann scalar divided by the fourth power of the
+Hubble scalar in the expanding vacuum Bianchi $\VI$ equations. In the
+four-dimensional sector $A,R_1>0$, this quantity tends to zero towards the
+past exactly for the Robinson--Trautman equilibrium and for orbits converging
+to a single plane wave with $A>0$. The exceptional initial data have Hausdorff
+dimension at most two. The key estimate is uniform up to the degenerate
+Taub endpoint. It rules out convergence to $T_3$ from the entire sector,
+independently of curvature. In particular, it excludes the two individual
+$\RT\to T_3$ connections proposed in Conjecture~2.5(ii) of
+Lappicy and Uggla, version~3. The proof uses a constrained quadratic
+identity and a comparison with $R_1^2$. A separate two-trajectory estimate
+gives the dimension bound. Proofs in Lean and an audit of their dependencies
+accompany the manuscript.
+\end{abstract}
+
+\section{Introduction}
+
+A vanishing curvature scalar need not signal a flat vacuum spacetime.
+The real Lorentzian contraction can vanish by cancellation. It vanishes,
+for instance, at the Robinson--Trautman point \cite{BH}. A further
+distinction concerns time. Even an exhaustive list of orbits on which
+the scalar vanishes identically need not determine which other orbits
+will approach its zero set.
+
+The exceptional Bianchi $\VI$ system exhibits both difficulties. Its
+plane-wave equilibria approach a degenerate Taub point. Near each regular
+wave the local stable picture is familiar \cite[Sec.~2.8]{LU}. That
+description leaves open the possibility of approach to the endpoint,
+where the expanding rates collapse, or of drift among waves. The issue
+appears concretely in a conjectured description of the boundary of the
+stable surface.
+
+Our starting point is a factor of a quantity known on the orthogonally
+transitive face. In the full equations its derivative contains a forcing
+term of fixed sign. Comparing that term to the decay of $R_1^2$ yields a
+positive lower bound for $A$ along any orbit whose past limit set lies
+in the closed wave family. The endpoint obstruction is proved first.
+The curvature result then combines it with an invariant-set calculation
+and a dimension estimate that uses differences of actual solutions.
+
+\smallskip
+\noindent\textit{Scope.} We work in a specified spatially homogeneous vacuum
+system. No description of the generic past attractor, spacetime
+inextendibility theorem or uniform lower bound for curvature is assumed.
+
+\clearpage
+\linespread{1.06}\selectfont
+\section{The constrained system and its observables}\label{system}
+Use the time $\tau$ of \cite[(6)]{LU}, with $\dd\tau/\dd t=-H$ and $H>0$.
+Thus $\tau\to+\infty$ is the past direction. Write
+\[
+ q=(x,z,r,b,n,a)=(\Sigma_1,\Sigma_3,R_1,R_3,N_-,A),\qquad
+ \Sigma_2=-x-z,\qquad S=n^2+a^2 .
+\]
+The constraints in \cite[(11)]{LU} are $G=J=0$, where
+\begin{equation}\label{constraints}
+ G=x^2+xz+z^2+3(r^2+b^2+n^2+a^2)-3,\qquad J=2bn+xa .
+\end{equation}
+Set $\XX=\{G=J=0\}\subset\RR^6$ and
+$\SSS=\XX\cap\{a>0,\ r>0\}$. The sign choice follows
+\cite[(12)--(13)]{LU}. Neither $b$ nor $n$ has a prescribed sign.
+Using $1-\Sigma^2=S$ on $\XX$ gives the field
+\begin{equation}\label{field}
+\begin{aligned}
+ x'&=2Sx-6b^2+8n^2, & b'&=(2S+2x+z)b-4na,\\
+ z'&=2Sz+6r^2-4n^2-3a^2, & n'&=-2(1-S+x)n+3ba,\\
+ r'&=(2S-x-2z)r, & a'&=(-2+2S+z)a .
+\end{aligned}
+\end{equation}
+Here and below a prime denotes $\dd/\dd\tau$. On the whole ambient
+space this extension satisfies $G'=4SG-3aJ$ and $J'=(4S+z-2)J$.
+Thus $\XX$ is invariant. It is compact since the quadratic part of $G$
+is positive definite. The polynomial field gives a unique complete
+solution through every point of $\XX$. The last row of \eqref{field}
+preserves both strict signs at all finite times.
+
+Write $\phi_\tau q$ for the flow and $\Om(q)$ for the set of accumulation
+points as $\tau\to+\infty$. This set is nonempty, compact and invariant
+in both time directions by compactness and continuity of every fixed-time
+flow map. An orbit eventually stays in each neighbourhood of $\Om(q)$.
+For fixed $t\in\RR$, $\phi_t$ is Lipschitz on $\XX$ by Gronwall on a
+closed ball containing $\XX$, applied in the appropriate time direction.
+
+\paragraph{Curvature.}
+Our convention is $\KK=R_{abcd}R^{abcd}/H^4$. On $\XX$, putting
+$v=b^2$, $w=n^2$ and $d=a^2$, the frame contraction gives
+\begin{equation}\label{curv}
+\begin{aligned}
+ \KK/48={}&8d^2-6dv+17dw-\tfrac{19}{2}dx^2+\tfrac{11}{2}dxz-2dz-7d\\
+          &+3v(z-x)+12w^2-10wx^2+wx+2w-x^3+3x+2 .
+\end{aligned}
+\end{equation}
+The signed frame computation, with signature $(-,+,+,+)$, is included
+in the companion proof \cite{Base}. In particular $\KK$ is continuous.
+The factor $48$ appears because the polynomial called
+\Lean{normalizedK} in the library equals $\KK/48$.
+The formal statements use \Lean{Frame.kretschmann}, the real contraction.
+It differs from a positive sum of electric and magnetic squares.
+
+\paragraph{Four independent initial data.}
+Use $\pi(q)=(z,b,n,a)$. Given these four coordinates, set
+\begin{equation}\label{chart}
+ x=-2bn/a,\qquad
+ R=1-(x^2+xz+z^2)/3-b^2-n^2-a^2,\qquad r=\sqrt R .
+\end{equation}
+This is a smooth inverse on the nonempty open domain
+$\mathcal U=\{a>0,\ R>0\}$, which contains $(0,0,0,1/2)$.
+All measure statements refer to Lebesgue measure in this chart.
+
+\clearpage
+\linespread{1.13}\selectfont
+\section{Statements and the sign at the endpoint}
+
+In the sector closure $a,r\geq0$, denote by $\PW$ the closed
+plane-wave arc and by $\PW_*=\PW\cap\{a>0\}$ its regular part. From
+\cite[(14)--(17), (22a)]{LU} their coordinates and those of the other
+distinguished points are
+\begin{equation}\label{points}
+\begin{aligned}
+ \PW&=\{(2a-1,2-a,0,\ell/2,\ell/2,a):
+          0\leq a\leq 1/2,\ \ell^2=2a-4a^2\},\\
+ T_3&=(-1,2,0,0,0,0),\qquad \PW\setminus\PW_*=\{T_3\},\\
+ \RT&=(0,2/3,\sqrt{5/27},0,0,\sqrt{2/3}).
+\end{aligned}
+\end{equation}
+All are equilibria of \eqref{field}. The two signs of $\ell$ join at
+$a=1/2$, which belongs to $\PW_*$.
+
+\begin{theorem}[Endpoint and convergence]\label{end}
+For $q\in\SSS$, if $\Om(q)\subseteq\PW$ then $\phi_\tau q$ converges
+to a single point in $\PW_*$. In particular, no $q\in\SSS$ converges
+to $T_3$.
+\end{theorem}
+
+\begin{corollary}[No single connection]\label{edge}
+There is no complete solution in $\XX$ with limit $\RT$ at $-\infty$
+and limit $T_3$ at $+\infty$.
+\end{corollary}
+
+\begin{theorem}[Curvature and exceptional data]\label{main}
+Let $\EE=\{q\in\SSS:\KK(\phi_\tau q)\to0\ \text{as }\tau\to+\infty\}$.
+Then
+\[
+ \EE=\{\RT\}\ \cup\
+ \{q\in\SSS:\ \exists w\in\PW_*,\ \lim_{\tau\to+\infty}\phi_\tau q=w\},
+ \qquad \dimH\EE\leq2 .
+\]
+In particular $\vol_4(\pi(\EE))=0$. For Lebesgue-almost every
+$y\in\mathcal U$, writing $q=\pi^{-1}y$, one has
+\begin{equation}\label{excursions}
+ \exists\varepsilon>0\quad \forall T\in\RR\quad
+ \exists\tau\geq T\quad |\KK(\phi_\tau q)|\geq\varepsilon .
+\end{equation}
+\end{theorem}
+
+\paragraph{Reading the connection claim.}
+Conjecture~2.5(ii) in \cite[Sec.~2.8, \LP{24}]{LU} proposes two
+heteroclinic orbits from $\RT$ to $T_3$, one for each sign choice of
+$(R_3,N_-)$. Footnote~5 (\LP{5}) distinguishes an individual solution
+from a chain. Corollary~\ref{edge} rules out these individual connections
+in the stated time convention. It leaves part~(i), the actual boundary
+and possible broken chains undetermined.
+
+\paragraph{Time orientation.}
+Set $k=2S-x-2z$, so $r'=kr$. At $T_3$, $k=-3$.
+Equation (28a) in \cite{LU} gives the same value from
+$3(p_2-p_3)$ with $(p_1,p_2,p_3)=(0,0,1)$.
+A second check is the limit of the wave rate
+$-(5-\Sigma_1)/2$ in \cite[(17)]{LU}.
+The text after Fig.~24 (\LP{52}) gives $+3$ in the toy model.
+Its equation (89d) also gives $-3$ there. We use \eqref{field}
+throughout. The value is a linear coefficient, since $r=0$ at the point.
+In particular, $r$ contracts towards $T_3$ in the linearization.
+The $a$ coefficient vanishes, and linearization alone does not determine
+whether $a$ can decay to zero on the same orbit.
+
+\clearpage
+\section{A comparison uniform up to \texorpdfstring{$T_3$}{T3}}\label{endpoint}
+Define
+\[
+ D=2-z-a,\quad P=x+z/2-3a/2,\quad M=b-n,\quad L=b+n,\quad E=2S-a .
+\]
+On $r=0$ the quantity $Z=(1-z/2)^2-a^2/4$ of
+\cite[(36), (40)--(41)]{LU} satisfies $Z'=4SZ$. It factors as
+$4Z=D(2-z+a)$. In the interior $Z'=4SZ-3(2-z)r^2$.
+The separate factor $D$ interacts simply with both constraints.
+Expansion on $\XX$ gives
+\begin{align}
+ D&=D^2/4+P^2/3+M^2+r^2, & L^2-M^2+2xa&=0,\label{squares}\\
+ E&=-aP-aD/2-LM+M^2. &&\label{reduce}
+\end{align}
+In fact the first difference in \eqref{squares} is $J-G/3$ and the
+difference in \eqref{reduce} is $J$. Differentiation gives
+\begin{equation}\label{coords}
+\begin{aligned}
+ D'&=(2S+a)D-6r^2,&  a'&=(E-D)a,\\
+ P'&=2SP-6LM+\tfrac32 aD+3r^2,\\
+ M'&=(2S-D/2)M+(2P+D/2)L,\\
+ L'&=(E-D/2)L+(D/2+7a+2P)M .
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{end}]
+On $\PW$ one has $k=a-3\leq-5/2$ and $D=r=0$. Consequently on
+a tail $k\leq-2$, $r\leq1$, and $D,r\to0$. As $D\geq0$,
+\[
+ (D-2r^2)'=(2S+a)D-(6+4k)r^2\geq 2r^2 .
+\]
+Since $D-2r^2\to0$, this gives
+\begin{equation}\label{barrier}
+ r^2\leq D\leq 2r^2 .
+\end{equation}
+It follows from \eqref{squares} that $|P|\leq3r$ and $|M|\leq2r$.
+Using $|L|\leq4$ and $a\leq2$, \eqref{reduce} gives $|E|\leq20r$.
+Thus $E-D\geq-22r$, $a'\geq-50r$ and $L'\geq-150r$ by
+\eqref{coords}. For the last bound, the coefficients of $L$ and $M$
+have absolute values at most $21r$ and $21$, respectively.
+
+Since $r'\leq-2r$, the bounded functions
+\[
+ a\exp(-22r),\qquad a-50r,\qquad L-150r
+\]
+are all nondecreasing on that tail. For instance,
+$(a\exp(-22r))'=a\exp(-22r)(E-D-22r')\geq0$. The first function
+is strictly positive and bounded above by $a$, so $a$ stays bounded
+away from zero. The other two give limits for $a$
+and $L$. These two coordinates determine the point of $\PW$ uniquely
+by \eqref{points}. Compactness gives convergence.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{edge}]
+A solution approaching $\RT$ at $-\infty$ has $a,r>0$ at some finite
+time and therefore at every finite time. Its convergence to $T_3$ would
+contradict Theorem~\ref{end}.
+\end{proof}
+
+\clearpage
+\section{From one scalar limit to equilibria}\label{selection}
+
+Within $\XX\cap\{a,r\geq0\}$ define
+\[
+ \FF=\{q\in\XX:a=n=0,\ 
+           [(x=-1,\ b=0)\ \text{or}\ (z=-1,\ r=0)]\},\qquad
+ \CC=\FF\cup\PW\cup\{\RT\}.
+\]
+In this formula $\FF$ is restricted to $r\geq0$. The flat set includes
+moving frames. The distinction between an instant of zero curvature
+and an entire orbit of zero curvature is essential.
+
+\paragraph{Input on persistent zeros.}
+The signed classification proved in \cite{Base}, restricted here to
+$a,r\geq0$, is
+\begin{equation}\label{prior}
+  q\in\CC\quad\Longleftrightarrow\quad
+  \KK(\phi_s q)=0\quad\text{for every }s\in\RR .
+\end{equation}
+The companion manuscript and the formal proof of \eqref{prior} are
+included in this work's source package. The argument in that calculation
+uses polynomial Lie derivatives and an exact rank certificate on the
+positive chart, followed by separate elimination on the exceptional
+fibres and faces. Here we use only \eqref{prior}. No part of
+Section~\ref{endpoint} requires it.
+
+\begin{lemma}\label{omega}
+For $q\in\SSS$, $q\in\EE$ if and only if $\Om(q)\subseteq\CC$.
+\end{lemma}
+\begin{proof}
+If $\KK$ tends to zero, it vanishes on $\Om(q)$ by continuity.
+For $p\in\Om(q)$ the entire orbit of $p$ belongs to $\Om(q)$.
+Apply \eqref{prior}. Conversely, if $\Om(q)\subseteq\CC$, every
+accumulation point has zero curvature. Failure of convergence to zero
+would give a sequence of times tending to infinity on which $|\KK|$
+is bounded below by a positive constant. Compactness gives a
+contradiction.
+\end{proof}
+
+\begin{lemma}\label{levels}
+If $q\in\SSS$ and $\Om(q)\subseteq\CC$, then $\Om(q)$ lies in just
+one of $\{T_1\}, \{T_2\}, \PW, \{\RT\}$, where
+$T_1=(2,-1,0,0,0,0)$ and $T_2=(-1,-1,0,0,0,0)$.
+\end{lemma}
+\begin{proof}
+Use $V=z-x+3a$. On $\FF$, $V'=6(r^2+b^2)$. The only points of
+$\FF$ with $V'=0$ are $T_1,T_2,T_3$, by \eqref{constraints}.
+The other catalogue components are equilibria. At $T_1,T_2$, on
+$\PW$ and at $\RT$, the respective values are
+\[
+ -3,\qquad 0,\qquad 3,\qquad 2/3+\sqrt6>3 .
+\]
+If $V$ took different values on $\Om(q)$, choose an intermediate
+level $d$ outside this finite list. Every sufficiently late visit to
+$V=d$ has $V'>0$. Otherwise a sequence of violations would accumulate
+at a catalogue point with $V=d$ and $V'\leq0$. Yet the orbit has
+arbitrarily late visits above and below $d$. The first hit of $d$
+between a late upper visit and a later lower visit has derivative
+at most zero. Hence $V$ is constant on $\Om(q)$. Invariance then gives
+$V'=0$ there, and the four distinct levels separate the alternatives.
+\end{proof}
+
+\clearpage
+\section{The isolated alternatives}\label{isolated}
+
+If the limit were $T_2$, then $k\to3$, so $r'\geq r$ on a tail,
+contradicting positivity and boundedness. At $T_1$ use $J=0$ to write
+\[
+ (b^2)'=2(2S+2x+z)b^2+4xa^2 .
+\]
+Near $T_1$ the first coefficient is positive and $x>0$. Hence $b^2$
+would increase strictly to zero, which is impossible. Neither
+exclusion depends on the sign of $bn$ being fixed globally.
+
+\begin{lemma}\label{source}
+If $q\in\SSS$ and $\Om(q)=\{\RT\}$, then $q=\RT$.
+\end{lemma}
+\begin{proof}
+Compactness implies convergence to $\RT$. Consider
+$H_1=3b^2+4n^2-4abn$. For $|a|\leq1$ it is positive definite in
+$(b,n)$. Its derivative is
+\[
+\begin{aligned}
+ H_1'={}&(12n^2+12x+6z)b^2+(16n^2+32a^2-16x-16)n^2\\
+         &+(16a-24aS-8az)bn .
+\end{aligned}
+\]
+At $\RT$ the first two coefficients are $4$ and $16/3$ and the
+mixed coefficient has magnitude $(16/3)\sqrt{2/3}<5$. On a tail
+the diagonal coefficients exceed $3$ and the mixed one has magnitude
+less than $5$. Thus $H_1'\geq0$. As $H_1$ tends to zero, we obtain
+$b=n=0$ there. Now $a>0$ and $J=0$ give $x=0$.
+
+Put $u=z-2/3$, $v=a^2-2/3$ and
+$H_2=4u^2+12uv+23v^2=(2u+3v)^2+14v^2$.
+Eliminating $r^2$ with $G=0$ and differentiating yields
+\[
+ H_2'=(16/3-16u+16v)u^2
+       +(16+164v)uv+(92/3+184v)v^2 .
+\]
+On a further tail the diagonal coefficients are at least $4$ and $25$,
+respectively, while the mixed coefficient has magnitude at most $18$.
+In particular $H_2'\geq0$. Again $H_2\to0$, so $u=v=0$. The
+constraint fixes $r^2=5/27$. Both strict signs are preserved, hence
+we have reached $\RT$ at a finite time. Uniqueness gives stationarity
+for all times.
+\end{proof}
+
+\paragraph{Proof of the classification in Theorem~\ref{main}.}
+Apply Lemmas~\ref{omega} and~\ref{levels} and the preceding exclusions.
+The only possibilities are the stationary solution of Lemma~\ref{source}
+and convergence to one regular wave by Theorem~\ref{end}. At every
+such wave and at $\RT$ the scalar vanishes, so both possibilities are
+sufficient by continuity. This proves both directions, including the
+claim that an interior solution cannot approach a nontrivial interval
+of waves. The dimension estimate requires additional control of nearby
+solutions. \hfill$\square$
+
+\clearpage
+\section{Two-point estimates near a regular wave}\label{cone}
+
+Fix $w\in\PW_*$ with $a(w)=\alpha>0$ and $L(w)=\ell$.
+We construct an explicit two-coordinate projection whose inverse is
+Lipschitz on the set of points staying near $w$ for all positive times.
+The neighbourhood may shrink as $\alpha\downarrow0$.
+
+For a vector $v\in\RR^6$, write $p=P(v)$, $m=M(v)$, $l=L(v)$,
+$h=v_a$, $s=v_r$, and $j=-v_z-v_a$. Thus $j$ is the linear part
+of the affine function $D$. Define
+\begin{equation}\label{project}
+ \Pi_w v=\big(s,(4\alpha-1)l-4\ell h\big),\qquad
+ X(v)=p^2+3m^2,\quad Y(v)=h^2+l^2+s^2,\quad B_c=X-cY .
+\end{equation}
+Use the supremum norm throughout. Let $T_w$ be the set of unit vectors
+satisfying the linearizations of both equations in \eqref{squares}.
+It is compact. At $w$, $D=P=M=r=E=0$ and $2S=\alpha$.
+Consequently those two linearized conditions read
+\begin{equation}\label{linear}
+ j=0,\qquad \ell l+\alpha p+(4\alpha-1)h=0 ,
+\end{equation}
+where $v_x=p+2h$ since $j=0$. A dot in this paragraph denotes
+the instantaneous derivative by the linearized field at $w$.
+Equation \eqref{coords} yields
+\begin{equation}\label{rotation}
+ \dot p=\alpha p-6\ell m,\qquad
+ \dot m=\alpha m+2\ell p,\qquad \dot s=(\alpha-3)s .
+\end{equation}
+The weight $3$ in $X$ cancels the cross terms, giving
+$\dot X=2\alpha X$.
+
+If $X=0$, then $p=m=0$. By \eqref{linear},
+$\delta E=(4\alpha-1)h+\ell(l-m)=0$.
+Equation \eqref{coords} gives $\dot h=\dot l=0$.
+In particular $\dot Y=2(\alpha-3)s^2\leq0$ and $Y>0$ on this
+part of $T_w$. Indeed, if $Y=0$ as well, all six components of $v$
+would vanish. Moreover $\Pi_w v\ne0$ there. To see this, if
+$\Pi_w v=0$ then $s=0$ and
+\[
+ \begin{pmatrix}4\alpha-1&\ell\\-4\ell&4\alpha-1\end{pmatrix}
+ \binom{h}{l}=0,\qquad (4\alpha-1)^2+4\ell^2=1 .
+\]
+This also treats $\ell=0$ at the junction of the two branches.
+
+\begin{lemma}\label{weight}
+For some $c>0$, all $v\in T_w$ satisfy
+\[
+ \dot B_c-\alpha B_c>0,\qquad B_c>0\ \ \text{or}\ \ \Pi_w v\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+The first expression is $\alpha X+c(\alpha Y-\dot Y)$. Its coefficient
+of $c$ is strictly positive wherever $X=0$. On the compact part where
+that coefficient is nonpositive, $X$ has a positive minimum if the
+part is nonempty. The same holds on $T_w\cap\ker\Pi_w$. Boundedness
+of the coefficients permits one sufficiently small $c>0$ for both
+conclusions.
+\end{proof}
+
+\clearpage
+\subsection{Passing to genuine pairs}\label{pairs}
+
+To avoid any regularity assumption at the boundary $r=0$, we use
+exact polynomial differences. Let $F$ denote the right side of
+\eqref{field}. For $q\ne u$ put $t=\|q-u\|$ and $v=(q-u)/t$.
+For any polynomial $g$ we can write
+\[
+ g(q)-g(u)=t\, [g]_{q,u}(v)
+\]
+where the bracket is linear in $v$, continuous in $(q,u)$, and
+$[g]_{w,w}=\mathrm dg_w$. Indeed, start with coordinate projections
+and constants, extend by linearity and use
+$[fg]_{q,u}=f(q)[g]_{q,u}+g(u)[f]_{q,u}$ for products.
+
+For $q,u\in\XX$, subtraction of the constraints in \eqref{squares}
+gives
+\begin{equation}\label{chords}
+\begin{aligned}
+ 0={}&j-\tfrac14(D(q)+D(u))j-\tfrac13(P(q)+P(u))p\\
+    &\hspace{25mm}-(M(q)+M(u))m-(r(q)+r(u))s,\\
+ 0={}&(L(q)+L(u))l-(M(q)+M(u))m
+           +2\big(a(q)v_x+x(u)h\big).
+\end{aligned}
+\end{equation}
+Thus any limiting unit secant as $q,u\to w$ lies in $T_w$. The
+derivative of $B_c(q-u)$ along the pair of solutions at $(q,u)$ is
+\[
+ \mathcal D_c(q,u)=\mathrm d(B_c)_{q-u}\big(F(q)-F(u)\big)
+      =t^2\,\mathrm d(B_c)_v\big([F]_{q,u}(v)\big).
+\]
+Here the bracket is applied componentwise. For example $[aP]_{q,u}(v)=a(q)p+hP(u)$.
+The divided expression is
+continuous in $(q,u,v)$ and at $(w,w,v)$ agrees with $\dot B_c(v)$.
+No differentiation of the norm $t$ is involved.
+
+\begin{lemma}\label{tube}
+There is an open neighbourhood $U_w$ of $w$ and a number $\delta>0$
+such that for $q,u\in U_w\cap\XX$ one has
+\begin{align}
+ \mathcal D_c(q,u)&\geq\alpha B_c(q-u),\label{expand}\\
+ B_c(q-u)\leq0&\ \Longrightarrow\
+   \delta\|q-u\|\leq\|\Pi_w q-\Pi_w u\| .\label{inverse}
+\end{align}
+\end{lemma}
+\begin{proof}
+Equal points satisfy both inequalities. If \eqref{expand} failed
+arbitrarily close to $w$, take a violating sequence of distinct pairs
+and pass to a convergent subsequence of their unit secants. Divide by
+$t^2$ and use \eqref{chords}. The limit would satisfy
+$\dot B_c-\alpha B_c\leq0$ in $T_w$. If no uniform positive $\delta$
+existed for \eqref{inverse}, choose violating pairs within $1/i$ of $w$
+with $\delta=1/i$. After normalization a limiting vector in $T_w$
+would satisfy $B_c\leq0$ and $\Pi_w v=0$. Both contradictions follow
+from Lemma~\ref{weight}. Intersect the two neighbourhoods.
+\end{proof}
+
+\clearpage
+\section{Dimension and the measure statement}\label{dimension}
+
+For a neighbourhood $U_w$ as in Lemma~\ref{tube}, let
+\[
+  C(U_w,t_0)=\{q\in\XX:\ \phi_\tau q\in U_w
+                          \text{ for every }\tau\geq t_0\}.
+\]
+\begin{proposition}\label{captured}
+For each fixed $t_0\geq0$, $C(U_w,t_0)$ has Hausdorff dimension
+at most two.
+\end{proposition}
+\begin{proof}
+Take $q,u$ in the set and let $B(\tau)=B_c(\phi_\tau q-\phi_\tau u)$.
+Equation \eqref{expand} yields $B'(\tau)\geq\alpha B(\tau)$ on
+$[t_0,\infty)$. Since $B$ is bounded above by compactness, $B(t_0)$
+cannot be positive. Equation \eqref{inverse} therefore gives
+\[
+ \delta\|\phi_{t_0}q-\phi_{t_0}u\|\leq
+      \|\Pi_w\phi_{t_0}q-\Pi_w\phi_{t_0}u\| .
+\]
+Apply the Lipschitz bound for $\phi_{-t_0}$ from Section~\ref{system}.
+The map $q\mapsto\Pi_w\phi_{t_0}q$ is injective on the set, and its
+inverse on its image is Lipschitz. That image lies in $\RR^2$.
+A Lipschitz map cannot increase Hausdorff dimension, proving the claim.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+The open cover $\{U_w:w\in\PW_*\}$ of $\PW_*$ admits a countable
+subcover $\{U_i\}$ by second countability. An orbit converging to a
+regular wave stays in some $U_i$ from a sufficiently large integer
+time onwards. Thus the classification gives
+\[
+ \EE\ \subseteq\ \{\RT\}\ \cup\
+       \bigcup_i\ \bigcup_{n=0}^{\infty} C(U_i,n).
+\]
+There is no uniform entry time and no uniform cone estimate required
+near $T_3$. Proposition~\ref{captured} and countable stability of
+Hausdorff dimension give $\dimH\EE\leq2$. Since $\pi$ is 1-Lipschitz,
+$\dimH\pi(\EE)\leq2$ in $\RR^4$. Its four-dimensional outer Lebesgue
+measure vanishes. Equivalently, almost every point of the open chart
+has a past accumulation point outside $\CC$ by Lemma~\ref{omega}.
+Finally \eqref{excursions} is precisely the negation of
+$\KK(\phi_\tau q)\to0$.
+\end{proof}
+
+\paragraph{Interpretation.}
+Every measure with a smooth density in the indicated initial-data
+coordinates has the same null-set conclusion by absolute continuity.
+The threshold in \eqref{excursions} may depend on the solution. The
+result permits returns arbitrarily close to zero. It gives no positive
+lower bound for all sufficiently late times, no limiting sign and no
+classification of the generic past attractor. The same distinction
+applies at the Taub point. Convergence to $T_3$ is excluded, while
+$T_3$ as one member of a larger accumulation set is a different question.
+
+\paragraph{Why the endpoint matters for the covering argument.}
+The integer-time union uses eventual capture in just one
+neighbourhood. Frequent returns to a union of wave neighbourhoods would
+not imply such capture. Theorem~\ref{end} gives precisely the
+single-wave convergence needed here, including when the regular limit
+is arbitrarily close to $T_3$.
+
+\clearpage
+\linespread{1.0}\selectfont
+\section{Relation to earlier work and verification}
+
+Hewitt, Horwood and Wainwright \cite[Conj.~5.1]{HHW} and Lappicy
+and Uggla \cite[Conjs.~3.1--3.2]{LU} study the much finer problem
+of the singularity attractor. The class B curvature theorem of
+Radermacher \cite[Thm.~1.11, Rem.~1.12]{Rad} explicitly excludes
+the exceptional case. Oude Groeniger \cite[Thm.~6.1]{OG}
+treats a stiff fluid. The present statements concern the vacuum
+equations and require none of those attractor conjectures.
+
+The local dimension suggested by the spectrum of the regular wave
+arc is already described in \cite[Sec.~2.8]{LU}. Our use of the factor
+$D$ concerns the full interior and the degenerate endpoint. The
+two-point proof supplies direct control of Hausdorff dimension across
+the regular arc, while Section~\ref{selection} connects this calculation
+to a single real curvature observable. The older zero-set classification
+is a separate result \cite{Base}. No claim of priority is made.
+
+\paragraph{Formal boundary.}
+The Lean proofs start at the polynomial system, the frame conventions
+and the algebraic curvature contraction. The interpretation of the
+frame as a spacetime model follows \cite{LU}. Neither a construction
+of maximal spacetime developments nor a proof about their extensions
+is included. The following entries are in namespace \Lean{BianchiPast}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Formal entry points\\
+\midrule
+Endpoint and connection & \Lean{ToWave.limit}, \Lean{no\_taub3\_limit}, \Lean{no\_rt\_to\_taub3}\\
+Scalar and catalogue & \Lean{catalogue\_iff}, \Lean{dichotomy}, \Lean{exceptional\_eq}\\
+Local and global size & \Lean{Patch.dimension}, \Lean{exceptional\_dim}, \Lean{chart\_null}\\
+Initial data and excursions & \Lean{path\_exists\_unique}, \Lean{excursions\_iff}, \Lean{generic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source package includes source-level checks, root-by-root axiom reports,
+empty-environment Lean kernel replay and an independent Nanoda check.
+The connection result has a separate dependency audit.
+
+\paragraph{Disclosure.}
+OpenAI Codex developed the argument, formalization, verification and
+manuscript with AI assistance from Claude Opus 5.6 and Gemini Neon.
+This is a research draft without external peer review.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{LU}
+P. Lappicy and C. Uggla.
+\emph{Oscillatory spacelike singularities: The Bianchi type $\VI$
+vacuum models}. \arx{2410.10375v3}, 2026.
+\bibitem{Base}
+L1nD1N. \emph{Persistent vanishing of the Kretschmann scalar in the
+exceptional vacuum Bianchi $\VI$ system}. Companion manuscript,
+2026. Included as \Lean{background/Classification.tex} and library
+\Lean{BianchiZero}.
+\bibitem{BH}
+J. D. Barrow and S. Hervik.
+\emph{The Weyl tensor in spatially homogeneous cosmological models}.
+\arx{gr-qc/0206061v2}.
+\bibitem{HHW}
+C. G. Hewitt, J. T. Horwood and J. Wainwright.
+\emph{Asymptotic dynamics of the exceptional Bianchi cosmologies}.
+\arx{gr-qc/0211071}.
+\bibitem{Rad}
+K. Radermacher.
+\emph{Strong cosmic censorship in orthogonal Bianchi class B perfect
+fluids and vacuum models}. \arx{1612.06278v3}.
+\bibitem{OG}
+H. Oude Groeniger. \emph{Quiescence for the exceptional Bianchi
+cosmologies}. \arx{2311.05522v3}.
+\end{thebibliography}
+\end{document}

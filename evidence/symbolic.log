@@ -1,0 +1,12 @@
+Python 3.10.0 SymPy 1.14.0
+Gauss/Codazzi, HHW, constraints: OK
+Five jets and three universal dependencies: OK
+Omitted rows: [44, 45, 46, 58, 60, 61, 71] determinant mod 1009: 703
+Rows: 77 columns: 73 rank lower bound: 70
+Constant ratio, faces and converse identities: OK
+Lorentzian contraction checked modulo s²-3, Gauss and Codazzi.
+Gauss multiplier: 12*(-5*a**2 + 3*b**2 + 7*n**2 + 3*r**2 + x**2 + x*z + 4*x + z**2 + 1)
+Codazzi multiplier: 24*(18*a*x - 11*a*z - 8*a - 24*b*n)
+Pair exchange and Ricci-flatness checked.
+Omitted rows: [44, 45, 46, 58, 60, 61, 71] determinant mod 1009: 703
+PASS: 12 Lean certificate files reproduced byte-for-byte.

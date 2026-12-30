@@ -1,0 +1,130 @@
+'BianchiZero.space_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.normalizedK_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.field_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.trapped_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.orbit_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.IsOrbit.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Frame.normal_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Frame.contraction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Frame.kretschmann_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Cert.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Cert.finite_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.jet_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.vt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.no_typeII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.only_ho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.Motion.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.stationary_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.stationary_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.flat_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.IsOrbit.only_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.IsOrbit.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.maximal_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.kretschmann_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.kretschmann_orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiZero.exceptional_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.path_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Path.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Acc.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.t3_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.reducedE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dD_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dP_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dM_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dL_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dA_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Path.one_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.approach_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.not_t1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.not_t2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.ToWave.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.rate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.slow_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.ToWave.a_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.ToWave.acc_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.ToWave.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.source_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Approach.rt_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Path.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Regular.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Patch.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.Patch.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.approaching_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.one_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.exceptional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.exceptional_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.project_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.lift_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.sector_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.domain_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.lift_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.chart_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.chart_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.path_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.excursions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.taub3_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.no_taub3_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.no_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BianchiPast.no_rt_to_taub3' depends on axioms: [propext, Classical.choice, Quot.sound]
+BianchiZero.kretschmann_maximal :
+  IsGreatest {S | S ⊆ BianchiZero.curvatureZeros ∧ BianchiZero.Invariant S}
+    {q | q ∈ BianchiZero.space ∧ BianchiZero.Catalogue q}
+BianchiPast.t3_sign {q : BianchiZero.State} (h : q 0 = -1) (hz : q 1 = 2) (hn : q 4 = 0) (ha : q 5 = 0) :
+  BianchiPast.K q = -3
+BianchiPast.dichotomy {f : ℝ → BianchiZero.State} (h : BianchiPast.Path f) (hs : BianchiPast.Sector (f 0)) :
+  BianchiPast.Vanishes f ↔ BianchiZero.RobinsonTrautman (f 0) ∨ BianchiPast.WaveLimit f
+BianchiPast.catalogue_iff {f : ℝ → BianchiZero.State} (h : BianchiPast.Path f) (hs : BianchiPast.Sector (f 0)) :
+  (∀ (q : BianchiZero.State), BianchiPast.Acc f q → BianchiZero.Catalogue q) ↔ BianchiPast.Vanishes f
+BianchiPast.exceptional_eq :
+  BianchiPast.exceptional = BianchiPast.rtSet ∪ {q | BianchiPast.Sector q} ∩ BianchiPast.approaching
+BianchiPast.exceptional_dim : dimH BianchiPast.exceptional ≤ 2
+BianchiPast.sector_chart {q : BianchiZero.State} (h : BianchiPast.Sector q) :
+  BianchiPast.chart q ∈ BianchiPast.domain ∧ BianchiPast.liftData (BianchiPast.chart q) = q
+BianchiPast.domain_open : IsOpen BianchiPast.domain
+BianchiPast.lift_smooth : ContDiffOn ℝ ⊤ BianchiPast.liftData BianchiPast.domain
+BianchiPast.domain_nonempty : BianchiPast.domain.Nonempty
+BianchiPast.chart_dim : dimH (BianchiPast.chart '' BianchiPast.exceptional) ≤ 2
+BianchiPast.chart_null : MeasureTheory.volume (BianchiPast.chart '' BianchiPast.exceptional) = 0
+BianchiPast.path_exists_unique {y : BianchiPast.Data4} (hy : y ∈ BianchiPast.domain) :
+  ∃! f, BianchiPast.Path f ∧ f 0 = BianchiPast.liftData y
+BianchiPast.excursions_iff {f : ℝ → BianchiZero.State} : BianchiPast.Excursions f ↔ ¬BianchiPast.Vanishes f
+BianchiPast.generic :
+  ∀ᵐ (y : BianchiPast.Data4) ∂MeasureTheory.volume.restrict BianchiPast.domain,
+    ∀ (f : ℝ → BianchiZero.State),
+      BianchiPast.Path f →
+        f 0 = BianchiPast.liftData y → (∃ q, BianchiPast.Acc f q ∧ ¬BianchiZero.Catalogue q) ∧ BianchiPast.Excursions f
+BianchiPast.taub3_rate : BianchiPast.K BianchiPast.taub3 = -3
+BianchiPast.no_taub3_limit {f : ℝ → BianchiZero.State} (h : BianchiPast.Path f) (hs : BianchiPast.Sector (f 0)) :
+  ¬Filter.Tendsto f Filter.atTop (nhds BianchiPast.taub3)
+BianchiPast.no_connection {f : ℝ → BianchiZero.State} {p : BianchiZero.State} (h : BianchiPast.Path f)
+  (hp : BianchiPast.Sector p) (hα : Filter.Tendsto f Filter.atBot (nhds p)) :
+  ¬Filter.Tendsto f Filter.atTop (nhds BianchiPast.taub3)
+BianchiPast.no_rt_to_taub3 :
+  ¬∃ f p,
+      BianchiPast.Path f ∧
+        BianchiZero.RobinsonTrautman p ∧
+          0 ≤ p 5 ∧
+            0 ≤ p 2 ∧ Filter.Tendsto f Filter.atBot (nhds p) ∧ Filter.Tendsto f Filter.atTop (nhds BianchiPast.taub3)

@@ -1,0 +1,11 @@
+Endpoint check
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+Endpoint closure 21165 declarations. No curvature certificate or classification theorem.
+Full audit
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+roots 91, transitive closure 48043
+PASS: empty kernel accepted and matched 48043 declarations

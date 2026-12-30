@@ -1,0 +1,173 @@
+digraph project {
+  rankdir=LR
+  node [fontname="Helvetica", shape=box, style=rounded]
+  "BianchiPast" [label="BianchiPast"]
+  "BianchiPast" -> "BianchiPast.Main"
+  "BianchiPast" -> "BianchiPast.Endpoint"
+  "BianchiZero" [label="BianchiZero"]
+  "BianchiZero" -> "BianchiZero.Classification"
+  "BianchiZero" -> "BianchiZero.Contraction"
+  "BianchiPast.Alternatives" [label="Alternatives"]
+  "BianchiPast.Alternatives" -> "BianchiPast.Selection"
+  "BianchiPast.Chart" [label="Chart"]
+  "BianchiPast.Chart" -> "BianchiPast.Dimension"
+  "BianchiPast.Comparison" [label="Comparison"]
+  "BianchiPast.Comparison" -> "BianchiPast.Path"
+  "BianchiPast.Converge" [label="Converge"]
+  "BianchiPast.Converge" -> "BianchiPast.Trap"
+  "BianchiPast.Coordinates" [label="Coordinates"]
+  "BianchiPast.Coordinates" -> "BianchiPast.Path"
+  "BianchiPast.Dichotomy" [label="Dichotomy"]
+  "BianchiPast.Dichotomy" -> "BianchiPast.Converge"
+  "BianchiPast.Dichotomy" -> "BianchiPast.Source"
+  "BianchiPast.Dimension" [label="Dimension"]
+  "BianchiPast.Dimension" -> "BianchiPast.Graph"
+  "BianchiPast.Endpoint" [label="Endpoint"]
+  "BianchiPast.Endpoint" -> "BianchiPast.Converge"
+  "BianchiPast.Energy" [label="Energy"]
+  "BianchiPast.Energy" -> "BianchiPast.Secants"
+  "BianchiPast.Exceptional" [label="Exceptional"]
+  "BianchiPast.Exceptional" -> "BianchiPast.Dimension"
+  "BianchiPast.Graph" [label="Graph"]
+  "BianchiPast.Graph" -> "BianchiPast.Tube"
+  "BianchiPast.Main" [label="Main"]
+  "BianchiPast.Main" -> "BianchiPast.Chart"
+  "BianchiPast.Main" -> "BianchiPast.Exceptional"
+  "BianchiPast.Path" [label="Path"]
+  "BianchiPast.Path" -> "BianchiZero.State"
+  "BianchiPast.Secants" [label="Secants"]
+  "BianchiPast.Secants" -> "BianchiPast.Dichotomy"
+  "BianchiPast.Selection" [label="Selection"]
+  "BianchiPast.Selection" -> "BianchiPast.Coordinates"
+  "BianchiPast.Selection" -> "BianchiPast.Comparison"
+  "BianchiPast.Selection" -> "BianchiZero"
+  "BianchiPast.Source" [label="Source"]
+  "BianchiPast.Source" -> "BianchiPast.Alternatives"
+  "BianchiPast.Tangent" [label="Tangent"]
+  "BianchiPast.Tangent" -> "BianchiPast.Secants"
+  "BianchiPast.Trap" [label="Trap"]
+  "BianchiPast.Trap" -> "BianchiPast.Alternatives"
+  "BianchiPast.Tube" [label="Tube"]
+  "BianchiPast.Tube" -> "BianchiPast.Weight"
+  "BianchiPast.Weight" [label="Weight"]
+  "BianchiPast.Weight" -> "BianchiPast.Tangent"
+  "BianchiPast.Weight" -> "BianchiPast.Energy"
+  "BianchiZero.Basic" [label="Basic"]
+  "BianchiZero.Block01" [label="Block01"]
+  "BianchiZero.Block01" -> "BianchiZero.Frame"
+  "BianchiZero.Block02" [label="Block02"]
+  "BianchiZero.Block02" -> "BianchiZero.Frame"
+  "BianchiZero.Block03" [label="Block03"]
+  "BianchiZero.Block03" -> "BianchiZero.Frame"
+  "BianchiZero.Block12" [label="Block12"]
+  "BianchiZero.Block12" -> "BianchiZero.Frame"
+  "BianchiZero.Block13" [label="Block13"]
+  "BianchiZero.Block13" -> "BianchiZero.Frame"
+  "BianchiZero.Block23" [label="Block23"]
+  "BianchiZero.Block23" -> "BianchiZero.Frame"
+  "BianchiZero.Chart" [label="Chart"]
+  "BianchiZero.Chart" -> "BianchiZero.Rank"
+  "BianchiZero.Chart" -> "BianchiZero.Rec0"
+  "BianchiZero.Chart" -> "BianchiZero.Rec1"
+  "BianchiZero.Chart" -> "BianchiZero.Rec2"
+  "BianchiZero.Chart" -> "BianchiZero.Rec3"
+  "BianchiZero.Classification" [label="Classification"]
+  "BianchiZero.Classification" -> "BianchiZero.Flat"
+  "BianchiZero.Classification" -> "BianchiZero.Stationary"
+  "BianchiZero.Continuation" [label="Continuation"]
+  "BianchiZero.Continuation" -> "BianchiZero.Basic"
+  "BianchiZero.Contraction" [label="Contraction"]
+  "BianchiZero.Contraction" -> "BianchiZero.Block01"
+  "BianchiZero.Contraction" -> "BianchiZero.Block02"
+  "BianchiZero.Contraction" -> "BianchiZero.Block03"
+  "BianchiZero.Contraction" -> "BianchiZero.Block12"
+  "BianchiZero.Contraction" -> "BianchiZero.Block13"
+  "BianchiZero.Contraction" -> "BianchiZero.Block23"
+  "BianchiZero.Contraction" -> "BianchiZero.FrameFacts"
+  "BianchiZero.Data" [label="Data"]
+  "BianchiZero.Data" -> "BianchiZero.Encoding"
+  "BianchiZero.Differentiate" [label="Differentiate"]
+  "BianchiZero.Differentiate" -> "BianchiZero.Slice"
+  "BianchiZero.Encoding" [label="Encoding"]
+  "BianchiZero.Encoding" -> "BianchiZero.Linear"
+  "BianchiZero.Faces" [label="Faces"]
+  "BianchiZero.Faces" -> "BianchiZero.Interior"
+  "BianchiZero.Flat" [label="Flat"]
+  "BianchiZero.Flat" -> "BianchiZero.Projection"
+  "BianchiZero.Frame" [label="Frame"]
+  "BianchiZero.Frame" -> "BianchiZero.State"
+  "BianchiZero.FrameFacts" [label="FrameFacts"]
+  "BianchiZero.FrameFacts" -> "BianchiZero.Frame"
+  "BianchiZero.Images0" [label="Images0"]
+  "BianchiZero.Images0" -> "BianchiZero.Data"
+  "BianchiZero.Images1" [label="Images1"]
+  "BianchiZero.Images1" -> "BianchiZero.Data"
+  "BianchiZero.Images2" [label="Images2"]
+  "BianchiZero.Images2" -> "BianchiZero.Data"
+  "BianchiZero.Images3" [label="Images3"]
+  "BianchiZero.Images3" -> "BianchiZero.Data"
+  "BianchiZero.Images4" [label="Images4"]
+  "BianchiZero.Images4" -> "BianchiZero.Data"
+  "BianchiZero.Images5" [label="Images5"]
+  "BianchiZero.Images5" -> "BianchiZero.Data"
+  "BianchiZero.Images6" [label="Images6"]
+  "BianchiZero.Images6" -> "BianchiZero.Data"
+  "BianchiZero.Images7" [label="Images7"]
+  "BianchiZero.Images7" -> "BianchiZero.Data"
+  "BianchiZero.Images8" [label="Images8"]
+  "BianchiZero.Images8" -> "BianchiZero.Data"
+  "BianchiZero.Images9" [label="Images9"]
+  "BianchiZero.Images9" -> "BianchiZero.Data"
+  "BianchiZero.Interior" [label="Interior"]
+  "BianchiZero.Interior" -> "BianchiZero.Chart"
+  "BianchiZero.Linear" [label="Linear"]
+  "BianchiZero.Projection" [label="Projection"]
+  "BianchiZero.Projection" -> "BianchiZero.State"
+  "BianchiZero.Projection" -> "BianchiZero.Faces"
+  "BianchiZero.Rank" [label="Rank"]
+  "BianchiZero.Rank" -> "BianchiZero.Specialization"
+  "BianchiZero.Rank" -> "BianchiZero.Residual"
+  "BianchiZero.Rec0" [label="Rec0"]
+  "BianchiZero.Rec0" -> "BianchiZero.Differentiate"
+  "BianchiZero.Rec1" [label="Rec1"]
+  "BianchiZero.Rec1" -> "BianchiZero.Differentiate"
+  "BianchiZero.Rec2" [label="Rec2"]
+  "BianchiZero.Rec2" -> "BianchiZero.Differentiate"
+  "BianchiZero.Rec3" [label="Rec3"]
+  "BianchiZero.Rec3" -> "BianchiZero.Differentiate"
+  "BianchiZero.Residual" [label="Residual"]
+  "BianchiZero.Residual" -> "BianchiZero.Differentiate"
+  "BianchiZero.Residual" -> "BianchiZero.Univ0"
+  "BianchiZero.Residual" -> "BianchiZero.Univ1"
+  "BianchiZero.Residual" -> "BianchiZero.Univ2"
+  "BianchiZero.Residual" -> "BianchiZero.Univ3"
+  "BianchiZero.Residual" -> "BianchiZero.Univ4"
+  "BianchiZero.Slice" [label="Slice"]
+  "BianchiZero.Slice" -> "BianchiZero.Data"
+  "BianchiZero.Slice" -> "BianchiZero.Basic"
+  "BianchiZero.Specialization" [label="Specialization"]
+  "BianchiZero.Specialization" -> "BianchiZero.Images0"
+  "BianchiZero.Specialization" -> "BianchiZero.Images1"
+  "BianchiZero.Specialization" -> "BianchiZero.Images2"
+  "BianchiZero.Specialization" -> "BianchiZero.Images3"
+  "BianchiZero.Specialization" -> "BianchiZero.Images4"
+  "BianchiZero.Specialization" -> "BianchiZero.Images5"
+  "BianchiZero.Specialization" -> "BianchiZero.Images6"
+  "BianchiZero.Specialization" -> "BianchiZero.Images7"
+  "BianchiZero.Specialization" -> "BianchiZero.Images8"
+  "BianchiZero.Specialization" -> "BianchiZero.Images9"
+  "BianchiZero.State" [label="State"]
+  "BianchiZero.State" -> "BianchiZero.Continuation"
+  "BianchiZero.Stationary" [label="Stationary"]
+  "BianchiZero.Stationary" -> "BianchiZero.State"
+  "BianchiZero.Univ0" [label="Univ0"]
+  "BianchiZero.Univ0" -> "BianchiZero.Slice"
+  "BianchiZero.Univ1" [label="Univ1"]
+  "BianchiZero.Univ1" -> "BianchiZero.Slice"
+  "BianchiZero.Univ2" [label="Univ2"]
+  "BianchiZero.Univ2" -> "BianchiZero.Slice"
+  "BianchiZero.Univ3" [label="Univ3"]
+  "BianchiZero.Univ3" -> "BianchiZero.Slice"
+  "BianchiZero.Univ4" [label="Univ4"]
+  "BianchiZero.Univ4" -> "BianchiZero.Slice"
+}

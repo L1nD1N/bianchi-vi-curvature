@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{26,55,80}
+\definecolor{link}{RGB}{20,86,105}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Persistent vanishing of the Kretschmann scalar in the exceptional vacuum Bianchi VI(-1/9) system},pdfauthor={L1nD1N}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\VI}{\mathrm{VI}_{-1/9}}
+\newcommand{\PW}{\mathcal P}
+\newcommand{\RT}{\mathcal R}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\clX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Ker}{\mathcal Z_{\mathrm{inv}}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\begin{document}
+\begin{center}
+{\small\textsc{Mathematical relativity \quad / \quad Research manuscript}}\\[13pt]
+{\LARGE\color{navy}\bfseries Persistent vanishing of the Kretschmann\\[4pt]
+scalar in the exceptional vacuum\\[4pt]
+Bianchi $\VI$ system\par}
+\vspace{11pt}
+{\large L1nD1N}\\[3pt]
+{\small 30 December 2026 \quad $\cdot$ \quad Local draft}
+\end{center}
+\begin{abstract}
+We determine the greatest invariant subset of the zero locus of the real
+quadratic curvature contraction in the closed Hubble-normalized vacuum
+Bianchi $\VI$ system. It consists of flat type I frames, the closed plane-wave
+arc and the signed Robinson--Trautman points. In particular, when both
+$A$ and $R_1$ are nonzero, persistent vanishing characterizes the
+Robinson--Trautman states. The proof uses a moving ratio of squared
+commutator variables. Five necessary polynomial equations give a weighted
+Macaulay matrix with three persistent null vectors. One exact rank witness
+confines the possible failures of rigidity to finitely many ratio values.
+The differential equation then treats every such value without isolating
+any roots. We give an integer certificate, a four-dimensional frame
+calculation and a Lean formalization. No asymptotic attractor conjecture is
+assumed.
+\end{abstract}
+
+\section{Setting and statement}
+The exceptional Bianchi $\VI$ model retains an additional shear component
+because a momentum constraint degenerates. We work with the vacuum system
+of Lappicy and Uggla \cite[eqs.~(5)--(13)]{LU} on the expanding branch with
+zero cosmological constant. Let
+\[
+ q=(x,z,r,b,n,a)=(\Sigma_1,\Sigma_3,R_1,R_3,N_-,A),\qquad \Sigma_2=-x-z.
+\]
+We keep all signs. In particular, the products involving $a,b,n$ satisfy
+a signed constraint. Set
+\[
+ G=x^2+xz+z^2+3(r^2+b^2+n^2+a^2)-3,\qquad J=2bn+xa.
+\]
+The closed state space is $\clX=\{q\in\RR^6:G=J=0\}$. Writing
+$S=n^2+a^2$, the evolution is
+\begin{equation}\label{odes}
+\begin{aligned}
+ x'&=2Sx-6b^2+8n^2, &z'&=2Sz+6r^2-4n^2-3a^2,\\
+ r'&=(2S-x-2z)r, & b'&=(2S+2x+z)b-4na,\\
+ n'&=-2(1-S+x)n+3ba, & a'&=(-2+2S+z)a .
+\end{aligned}
+\end{equation}
+Here $\dd\tau/\dd t_{\rm phys}=-H$, $H>0$, and $H'=(3-2S)H$.
+Positive $\tau$ points to the past. Throughout this paper completeness of
+a trajectory refers to this normalized time.
+
+\begin{lemma}\label{flow}
+Equation \eqref{odes} induces a unique complete flow $\Phi$ on $\clX$.
+\end{lemma}
+\begin{proof}
+Differentiation gives $J'=(4S+z-2)J$ and $G'=4SG-3aJ$. Thus first $J$
+and then $G$ remain zero. Since $4(x^2+xz+z^2)=3x^2+(x+2z)^2$ and the
+analogous identity holds for $z$, all six coordinates are bounded by $2$
+in absolute value. The state space is compact. The polynomial field is
+locally Lipschitz on the ambient space. Local existence, uniqueness and
+continuation on a compact invariant set give the claim, including at the
+singular strata of the constraints. In the formal proof a finite cover
+provides a uniform time of existence, and uniqueness glues local solutions.
+\end{proof}
+
+Write $K=R_{abcd}R^{abcd}$ and $\cK=K/H^4$, interpreted on all of
+$\clX$ by the continuous frame formula of Section~\ref{sec:frame}.
+\begin{theorem}\label{main}
+The greatest two-sided invariant subset
+\[
+ \Ker=\{q\in\clX:\ \cK(\Phi_\tau q)=0\ \text{for every }\tau\in\RR\}
+\]
+is the union $\FF\cup\PW\cup\RT$, with all equations below imposed in $\clX$.
+\begin{align*}
+ \FF:\quad & a=n=0,\qquad
+   \big[(x=-1,\ b=0)\ \text{or}\ (z=-1,\ r=0)\big],\\
+ \PW:\quad & -1\le x\le0,\qquad 2z=3-x,\qquad r=0,\\[-1pt]
+ & 4a^2=(1+x)^2,\quad 4n^2=-x(1+x),\quad b^2=n^2,\\
+ \RT:\quad & x=b=n=0,\qquad 3z=2,\qquad 3a^2=2,\qquad 27r^2=5.
+\end{align*}
+All points of $\PW$ and $\RT$ are equilibria. The endpoint $x=-1$ of $\PW$ also lies in $\FF$.
+\end{theorem}
+\begin{corollary}\label{interior}
+For $ar\ne0$, $\cK$ vanishes along the entire trajectory if and only if
+its initial state belongs to $\RT$. In the convention $a,r\ge0$ there is
+one such state, $(0,2/3,\sqrt{5/27},0,0,\sqrt{2/3})$.
+\end{corollary}
+\begin{proof}
+The first set requires $a=0$ and the second requires $r=0$. The constraints
+in the third set fix both remaining magnitudes.
+\end{proof}
+
+\paragraph{Context.}
+The individual solutions are classical. The equilibrium formulas and
+the type I frame dynamics appear in \cite[Secs.~2.2--2.4]{LU}.
+Barrow and Hervik \cite[Sec.~4.2]{BH} explicitly record the vanishing
+quadratic Weyl scalar at Robinson--Trautman. The electric and magnetic
+components are available in \cite[Appendix B]{HHW}. Radermacher's general
+class B theorem \cite[Thm.~1.11, Rem.~1.12]{Rad} excludes the exceptional
+case. Our question concerns exhaustiveness for a single real contraction.
+Vanishing of this contraction can occur by cancellation. A list of known
+algebraically special metrics alone cannot establish exhaustiveness.
+The proof uses standard Lie differentiation and polynomial linear algebra
+\cite{Boreale,Dreesen}. Its problem-specific steps are the ratio chart,
+the weighted truncation, and a way to control the vertical exceptional
+fibres left over from a generic rank certificate.
+
+\section{Curvature from the frame}\label{sec:frame}
+Put $\lambda=\sqrt3$. Take the orthonormal frame of
+\cite[eqs.~(1), (4), (5)]{LU}, with signs $\epsilon=(-1,1,1,1)$.
+To distinguish the dimensional commutator variables from our state, write
+them as $\hat a_\alpha,\hat n_{\alpha\beta}$. In this frame
+\[
+ \frac{\hat a_3}{H}=\frac a2,\quad
+ \frac{\hat n_{12}}H=\frac{3a}2,\quad
+ \frac{\hat n_{11}}H=2\lambda n,\quad
+ \frac{\Omega_1}H=-\frac{\sigma_{23}}H=\lambda r,\quad
+ \frac{\Omega_3}H=-\frac{\sigma_{12}}H=\lambda b .
+\]
+The remaining independent commutator entries and $\Omega_2,\sigma_{13}$
+vanish. For example, the coefficient of $e_2$ in $[e_2,e_3]/H$ is
+$(\hat n_{12}-\hat a_3)/H=a$. The $e_1$ coefficient in $[e_3,e_1]/H$
+is $(\hat n_{12}+\hat a_3)/H=2a$.
+Define $C^k_{ij}$ by $[e_i,e_j]=H C^k_{ij}e_k$. Up to antisymmetry the
+nonzero entries are given by
+\begin{align*}
+ H^{-1}[e_0,e_1]&=-(1+x)e_1,\\
+ H^{-1}[e_0,e_2]&=2\lambda b e_1+(-1+x+z)e_2,\\
+ H^{-1}[e_0,e_3]&=2\lambda r e_2-(1+z)e_3,\\
+ H^{-1}[e_2,e_3]&=2\lambda n e_1+a e_2,\qquad
+ H^{-1}[e_3,e_1]=2a e_1 .
+\end{align*}
+Here $e_0$ is the homogeneous unit normal. These formulas fix the sign
+conventions without selecting square roots of $b^2,n^2$ or $a^2$.
+
+Let $\nabla_{e_i}e_j=H\gamma^k_{ij}e_k$. The Koszul formula and spatial
+homogeneity give, with no summation over the free indices,
+\begin{align*}
+ 2\gamma^k_{ij}&=C^k_{ij}-\epsilon_i\epsilon_k C^i_{jk}
+                         +\epsilon_j\epsilon_k C^j_{ki},\\
+ D_i\gamma^k_{jl}
+  &:=H^{-2}e_i(H\gamma^k_{jl})
+  =-\mathbf 1_{i=0}\big((3-2S)\gamma^k_{jl}+(\gamma^k_{jl})'\big).
+\end{align*}
+The prime acts on the state using \eqref{odes}. The normalized curvature
+components and the required scalar are therefore
+\begin{align}
+ \mathcal T_{ijkl}
+ &=\epsilon_k\left[D_i\gamma^k_{jl}-D_j\gamma^k_{il}
+ +\sum_{m=0}^3(\gamma^m_{jl}\gamma^k_{im}
+       -\gamma^m_{il}\gamma^k_{jm}-C^m_{ij}\gamma^k_{ml})\right],\nonumber\\
+ \cK&=\sum_{i,j,k,l=0}^3\epsilon_i\epsilon_j\epsilon_k\epsilon_l
+                          \mathcal T_{ijkl}^2. \label{contraction}
+\end{align}
+The signed sum is essential. For example, the positive Weyl norm in
+\cite[eq.~(B.1)]{HHW} combines the electric and magnetic squares with a
+plus sign. The Lorentzian vacuum contraction uses their difference.
+
+Set $v=b^2,\ w=n^2,\ d=a^2,\ u=r^2$. Define
+\begin{equation}\label{F}
+\begin{aligned}
+ F={}&8d^2-6dv+17dw-\tfrac{19}{2}dx^2+\tfrac{11}{2}dxz-2dz-7d\\
+     &+3v(z-x)+12w^2-10wx^2+wx+2w-x^3+3x+2 .
+\end{aligned}
+\end{equation}
+\begin{lemma}\label{curvature}
+On $\clX$, $\cK=48F$. In particular the normalized scalar is continuous
+through all of the boundary strata.
+\end{lemma}
+\begin{proof}
+Substituting the displayed bracket into \eqref{contraction}, collecting
+powers and using $\lambda^2=3$ gives the polynomial identity
+\begin{align*}
+ \cK-48F ={}&12(-5d+3v+7w+3u+x^2+xz+4x+z^2+1)\,G\\
+            &+24(18ax-11az-8a-24bn)\,J .
+\end{align*}
+This also supplies a check without division by any of the state variables.
+The source \Lean{Frame.lean} evaluates the full index sum. The six
+blocks indexed by $i<j$ and the displayed identity are checked in
+\Lean{Block*.lean} and \Lean{Contraction.lean}. An independent calculation in
+\Lean{scripts/certificate.py} uses the spatial Gauss and Codazzi equations and
+also checks the electric and magnetic formulas of \cite{HHW} via the
+dictionary in footnote~12 of \cite{LU}.
+\end{proof}
+
+
+\section{A ratio that must be stationary}\label{ratio}
+Fix a trajectory with $F\equiv0$. The projection to squares gives
+\begin{equation}\label{project}
+\begin{aligned}
+ u&=1-(x^2+xz+z^2)/3-v-w-d, & 4vw&=x^2d,\\
+ x'&=2Sx-6v+8w, &z'&=2Sz+6u-4w-3d,\\
+ v'&=2(2S+2x+z)v+4xd, &w'&=-4(1-S+x)w-3xd,\\
+ d'&=2(-2+2S+z)d, &S&=w+d .
+\end{aligned}
+\end{equation}
+For instance $-8bna=4xd$ follows from $J=0$. We only project actual
+signed solutions, so no lifting assertion for arbitrary squared solutions
+is required.
+
+On an open interval where $wd>0$ define
+\begin{equation}\label{chart}
+ t=w/d,\qquad v=\frac{x^2}{4t},\qquad w=td,\qquad
+ T:=t'=-(4t+3)x-2tz.
+\end{equation}
+Here $t$ is a ratio, and $\tau$ remains the time variable. In particular
+this chart allows $x=v=0$. Denote substitution from \eqref{chart} by a bar.
+Define $L=\overline{x'}\partial_x+\overline{z'}\partial_z+
+\overline{d'}\partial_d+T\partial_t$ using \eqref{project}.
+
+\subsection{Polynomial consequences of persistence}
+Start with $g_0=4t\overline F$. For $i=0,1,2,3$ set
+\begin{equation}\label{rec}
+ m_i g_{i+1}= Lg_i-
+ \left((8+2i)(1+t)d+p_i T/t-
+       \mathbf 1_{i>0}\overline{d'}/d\right)g_i ,
+\end{equation}
+where $(p_0,p_1,p_2,p_3)=(1,1,1,2)$ and
+$(m_0,m_1,m_2,m_3)=(d,2,1/t,2)$. These subtractions remove high terms
+without changing the common zero condition along the trajectory. Each $m_i$
+is nonzero on this interval. For example,
+\[
+ g_1=\frac{4t}{d}\big(L\overline F-8(1+t)d\,\overline F\big).
+\]
+Here the derivative of $4t$ cancels the $T/t$ subtraction in the first
+step. In all four steps $L$ differentiates the $t$ dependence.
+Differentiating the zero function inductively therefore gives $g_0=\cdots=g_4=0$ at every time in the interval.
+
+Treat $t$ as a parameter in polynomial coefficient calculations. Assign weights
+$1,1,2$ to $x,z,d$. Write $[g]_B$ for the part of weight exactly $B$.
+Expansion of \eqref{rec} in $\mathbb Q(x,z,d,t)$ gives polynomials in
+$\mathbb Z[x,z,d,t]$ with the following bounds. Counts refer to terms in
+all four variables.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$i$ &0&1&2&3&4\\
+\midrule
+Number of terms &16&20&38&61&95\\
+Weight bound $B_i$ &4&3&4&5&6\\
+$z$-degree bound $J_i$ &1&1&2&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recurrence specifies every coefficient. These integer polynomials are
+also given as sparse lists in \Lean{Data.lean}, with \eqref{rec} verified
+after clearing nonzero denominators.
+
+\subsection{The three null vectors}
+Let $W(B,J)$ consist of monomials $x^i z^j d^k$ with nonnegative exponents,
+$i+j+2k\le B$ and $j\le J$. Form the matrix $M(t)$ with the 73 columns
+$W(8,3)$ and the 77 coefficient rows
+\begin{equation}\label{matrix}
+       m g_l,\qquad 0\le l\le4,\qquad m\in W(8-B_l,3-J_l).
+\end{equation}
+A functional on the column monomials gives a right null vector if it
+annihilates every row polynomial. Point evaluation at any common zero is
+one such functional. The other two functionals below explain why a simple
+full-rank test would fail even if there were only one finite point.
+
+\begin{lemma}\label{rank}
+For every $t>0$, the following three functionals are independent and
+annihilate all rows of $M(t)$.
+\[
+ h\mapsto h(P),\qquad h\mapsto \eta\cdot\nabla h(P),\qquad
+ h\mapsto [h]_8(Q),
+\]
+where the gradient holds $t$ fixed and the coordinates are ordered as
+$(x,z,d)$. Here
+\begin{align*}
+ P&=\left(-\frac{t}{1+t},\frac{3+4t}{2(1+t)},\frac{1}{4(1+t)^2}\right),
+ &Q&=\left(1,\frac{4t+3}{3},0\right),\\
+ \eta_x&=12t(t+1)(3t+5), &
+ \eta_d&=12t^2+13t-11,\\
+ \eta_z&=12(t+1)(12t^3+37t^2+35t+11).
+\end{align*}
+Outside a finite set of $t$, these functionals span the right kernel.
+\end{lemma}
+\begin{proof}
+Direct substitution in the five polynomials gives, for each $l$,
+\begin{equation}\label{jets}
+ g_l(P)=0,\qquad \eta\cdot\nabla g_l(P)=0,\qquad [g_l]_{B_l}(Q)=0 .
+\end{equation}
+For clarity, these are univariate identities. One may check them by
+multiplying the first two expressions by $(2(1+t))^{B_l}$, the last by
+$3^{B_l}$, and collecting powers of $t$. For the last check discard terms
+with $k>0$ or $i+j\ne B_l$ before substituting $z=(4t+3)/3$ and $x=1$.
+For the gradient take the partial derivatives before substitution. The
+files \Lean{Univ0.lean} through \Lean{Univ4.lean} check the identities by
+polynomial arithmetic. The product rule proves the first two identities
+for every multiple in \eqref{matrix}. A multiple reaches weight eight
+only through a multiplier of weight $8-B_l$ and the weight $B_l$ part
+of $g_l$, so the last functional also vanishes. Restriction to $1,x,x^8$
+is triangular with diagonal $1,\eta_x,1$, and $\eta_x>0$.
+
+For the other inequality it suffices to find a single nonzero polynomial
+minor. Order $W(B,J)$ lexicographically by $(k,i,j)$, increasing. Order
+the rows by $l$ and then by this same rule for the multipliers. Delete
+columns $1,x,x^8$ and rows $44,45,46,58,60,61,71$ (one-based). At $t=2$
+the resulting $70\times70$ minor satisfies
+\[
+             \det M_{\rm sub}(2)\equiv 703\pmod{1009}.
+\]
+This is a finite integer calculation. To reproduce it, form the rows
+by \eqref{rec} and \eqref{matrix} before specialization. In the retained
+matrix work modulo $1009$, starting the determinant accumulator at one.
+For each column in order, move the first available nonzero pivot into
+position by a row swap, changing the sign if a swap is made. Multiply
+the accumulator by the pivot. Subtract the pivot row times the entry
+divided by the pivot from every lower row. The final accumulator is the
+residue above. The procedure is included in \Lean{scripts/certificate.py}.
+
+Alternatively, adjoin the three coordinate rows for $1,x,x^8$ to the 70 retained
+rows in the full column space. For this square matrix $A$, up to ordering,
+the supplied integer vectors satisfy
+$A(2)y_j=c_j e_j$ with $c_j>0$ for every coordinate $j$. Lean checks all
+73 identities directly. Thus the determinant polynomial is nonzero.
+Either calculation proves rank at least 70 off a finite set, and the
+three independent vectors give the opposite bound.
+\end{proof}
+
+
+\subsection{From generic rank to every time}
+\begin{proposition}\label{positive}
+Every point of a persistent zero orbit with $wd>0$ lies in $\PW$.
+\end{proposition}
+\begin{proof}
+For $t$ outside the finite exceptional set of Lemma~\ref{rank}, evaluation
+at the actual point $(x,z,d)$ is a combination of the three functionals,
+with coefficients $\alpha,\beta,\gamma$. Testing on $1$ yields
+$\alpha=1$. Testing on $x,x^2$ yields
+\[
+ x=P_x+\beta\eta_x,\qquad x^2=P_x^2+2\beta P_x\eta_x .
+\]
+Thus $(x-P_x)^2=0$ and $\beta=0$. Testing on $z$ and $d$ gives $z=P_z$
+and $d=P_d$ as well. In particular $T(P)=0$.
+
+Suppose $t'$ were nonzero at some time. On a smaller open interval it
+would be nonzero everywhere by \eqref{chart} and continuity. Throughout
+this interval $t$ would then take values in the finite exceptional set.
+Its image is connected, hence a singleton, contradicting $t'\ne0$.
+This proves $T=0$ everywhere in the chart. The mean value theorem gives
+constant $t$ on each connected interval under consideration. This argument
+does not by itself identify or rule out an orbit entirely in an exceptional
+fibre.
+
+For such a constant ratio we have
+\[
+ z=Z=-\frac{(4t+3)x}{2t},\qquad
+ 0=T'=-6t(2t+1)(d-D),\qquad
+ D=\frac{(8t^2+18t+9)x^2-8t^2}{4t^2(2t+1)} .
+\]
+Indeed the derivative formula follows by substituting $z=Z$ into
+$-(4t+3)\overline{x'}-2t\overline{z'}$. The expression
+$\overline F(x,Z,D,t)$ is a polynomial in $x$ with constant term
+\[
+                \frac{4(3t+4)(4t+3)}{(2t+1)^2}>0 .
+\]
+Hence $x$ takes finitely many values on the interval, and is constant.
+So are $z,d$. Since $d>0$, $d'=0$ implies $d=(2-z)/(2(1+t))$.
+Using $z=Z$ in the first equation of \eqref{project} now gives
+\[
+             0=x'=\frac{2(x+4)((1+t)x+t)}{1+t}.
+\]
+As $|x|\le2$, this fixes $x=-t/(1+t)$ and hence $(x,z,d)=P$ even on
+every exceptional fibre. Recover $v=w=-x(1+x)/4$ from \eqref{chart} and
+$u=0$ from \eqref{project}. This is precisely the open part of $\PW$.
+\end{proof}
+
+\section{Faces, signs and maximality}
+The conditions defining $\PW$ are closed. At any time outside $\PW$,
+a neighbourhood of that time remains outside $\PW$. By
+Proposition~\ref{positive}, $wd=0$ on this neighbourhood. This step is
+needed because $n=0$ at one time need not imply $n=0$ at later times.
+
+\paragraph{The face $d=0<w$.}
+Locally $w>0$ forces $d=v=0$, so $F$ becomes
+\[
+ f=12w^2+(-10x^2+x+2)w-x^3+3x+2 .
+\]
+From \eqref{project}, $f'=2w g$, where
+\[
+ g-4f=B-Aw,\qquad A=129x+48,\qquad B=21x^3+6x^2-15x.
+\]
+Thus $f=g=0$ gives $B=Aw$ and, without dividing by $A$,
+\[
+      12B^2+(-10x^2+x+2)AB+(-x^3+3x+2)A^2=0 .
+\]
+The polynomial on the left has constant term $4608$. Its real roots form
+a finite set, forcing $x$ to be locally constant. But $x'=2w(x+4)>0$,
+a contradiction.
+
+\paragraph{The face $w=0<d$.}
+At a point outside $\PW$, $d>0$ locally forces $w=0$ locally. Then
+$4vw=x^2d$ implies $x=0$ locally, and $x'=-6v$ gives $v=0$.
+Consequently
+\[
+  8d^2-2dz-7d+2=0,\qquad z=\frac{8d^2-7d+2}{2d}.
+\]
+Differentiate the first expression using \eqref{project} and then
+substitute for $z$. The result is
+\[
+                       0=3(3d-2)(4d-1)^2 .
+\]
+The pair $(d,z)=(1/4,3/2)$ gives the $x=0$ endpoint of $\PW$, already
+excluded here. The other pair $(2/3,2/3)$ gives $u=5/27$, hence $\RT$.
+
+\paragraph{The corner $w=d=0$.}
+The linear scalar equation for $a$ preserves $a=0$. With $a=0$ the same
+holds for $n$. On this invariant face $F=(2-x)(x+1)^2+3v(z-x)$ and
+$F'=0$ by \eqref{project}. Using $G=0$, expansion gives
+\begin{align*}
+ 6F={}&\big[(1-x-z)(1+z)-3u\big]^2+[(1+x)(1+z)]^2\\
+      &+\big[(1+x)(1-x-z)-3v\big]^2\\
+      &+6v(1+z)^2+6u(1+x)^2+18uv .
+\end{align*}
+The middle product in the first line forces $x=-1$ or $z=-1$ when
+$F=0$. The associated square then forces $v=0$ or $u=0$, respectively.
+Conversely either branch gives $F=0$ by the constraint. These are the
+flat type I states, including nonstationary frame representations. To
+see flatness directly, the spatial commutators vanish, so the magnetic
+part is zero. In vacuum the real contraction then reduces to eight
+times the squared electric norm. Both parts vanish, hence the Riemann
+tensor vanishes on this face when $F=0$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding arguments show necessity at every time. For sufficiency
+we have already proved persistence on $\FF$. On $\PW$ the signed constraint
+$2bn=-xa$ and the squared identities imply
+\[
+                  2na=(1+x)b,\qquad 2ba=(1+x)n .
+\]
+Indeed, expanding the square of the difference in each equation and
+substituting $bn=-xa/2$, $n^2=b^2=-x(1+x)/4$, $a^2=(1+x)^2/4$ gives
+zero. This also covers both endpoints. Inserting these equalities into
+\eqref{odes} gives zero in all six components. Direct substitution
+gives $F=0$. For $\RT$ the same two conclusions follow immediately from
+its defining equations. Uniqueness makes both families stationary.
+
+Thus the catalogue consists exactly of the points whose entire orbit
+has zero contraction. By translating the time origin it is invariant.
+Every invariant subset of $\{\cK=0\}\cap\clX$ consists entirely of such
+points by Lemma~\ref{flow}. This proves greatestness by inclusion.
+\end{proof}
+
+
+\section{Scope and verification}
+The theorem applies to all signed states of \eqref{odes} on $\clX$.
+In particular it covers the convention $a,r\ge0$ of \cite[eq.~(13)]{LU}.
+Our $F$ agrees with the normalization in \cite[eq.~(26)]{LU} on the
+Kasner subset. A zero of $F$ at a single instant is insufficient.
+For example, set $x=b=n=0$, $z=a^2=1/2$, and $r^2=5/12$. Then $G=J=F=0$,
+but the calculation on the face $w=0<d$ gives $F'=-3/2$. This state lies
+outside all three families. The proof provides no uniform separation from
+the zero set and leaves open which solutions approach the catalogue. The result gives no generic curvature blow-up or spacetime
+inextendibility theorem.
+
+\paragraph{Formal boundary.}
+The Lean development starts from the explicit field, constraints and
+orthonormal-frame brackets. It defines the signed sum \eqref{contraction}
+and checks the connection derivative using the stated evolution of $H$.
+It proves the contraction identity, global solvability on $\clX$ and
+the invariant-set and orbit statements. Identifying this frame reduction
+with a geometric vacuum spacetime uses the conventional orthonormal-frame
+description in \cite{LU}. General Lorentzian manifolds and the Einstein
+reduction are outside the formalization.
+
+\newpage
+\paragraph{Reproducibility.}
+In \Lean{BianchiZero.lean}, the theorem
+\Lean{kretschmann\_maximal} expresses greatestness. The corresponding
+orbit test is \Lean{kretschmann\_orbit\_iff}, and \Lean{exceptional\_iff}
+covers $ar\ne0$. For Lemma~\ref{rank}, Lean uses an equivalent residual
+argument. It subtracts the three universal functionals so that
+the residual vanishes on $1,x,x^8$. Invertibility of the augmented matrix
+forces the entire residual to vanish away from finitely many $t$.
+The formal proof uses integer witnesses, independently of the Python
+code that generated them. The accompanying archive includes a pinned
+toolchain, the exact symbolic checks, and dependency and replay records.
+
+\paragraph{Research disclosure.}
+This local manuscript was prepared with substantial AI assistance.
+OpenAI Codex developed the argument, formalization, and exposition.
+Claude Opus 5.6 and Gemini Neon reviewed the logic under stated algebraic
+inputs. The research log records their scope. No priority claim or peer
+review is implied.
+
+\begin{thebibliography}{9}
+\bibitem{LU}
+P. Lappicy and C. Uggla.
+\emph{Oscillatory spacelike singularities: The Bianchi type $\VI$
+vacuum models}. \arx{2410.10375v3}, 2026.
+\bibitem{HHW}
+C. G. Hewitt, J. T. Horwood, and J. Wainwright.
+\emph{Asymptotic dynamics of the exceptional Bianchi cosmologies}.
+\arx{gr-qc/0211071}, 2002.
+\bibitem{BH}
+J. D. Barrow and S. Hervik.
+\emph{The Weyl tensor in spatially homogeneous cosmological models}.
+\arx{gr-qc/0206061v2}, 2002.
+\bibitem{Rad}
+K. Radermacher.
+\emph{Strong cosmic censorship in orthogonal Bianchi class B perfect
+fluids and vacuum models}. \arx{1612.06278v3}, 2017.
+\bibitem{Boreale}
+M. Boreale.
+\emph{Algebra, coalgebra, and minimization in polynomial differential
+equations}. \arx{1710.08350v4}, 2019.
+\bibitem{Dreesen}
+P. Dreesen.
+\href{https://ftp.esat.kuleuven.be/pub/SISTA/pdreesen/pdreesen_phd_screen.pdf}{\emph{Back
+to the Roots: Polynomial System Solving Using Linear Algebra}}.
+PhD thesis, KU Leuven, 2013.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+SymPy 1.14.0
+Constraints, trace, equilibria and the signed coefficients at T2 and T3 verified.
+Selection, endpoint comparison, wave coordinates and the OT factorization verified.
+Both source tests verified.
+Tangent equations and the nonsingular second projection coordinate verified.
+PASS: 64 exact identities or evaluations.

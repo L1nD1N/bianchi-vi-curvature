@@ -1,0 +1,7 @@
+# Preserve byte-exact verified source snapshots and captured logs on all platforms.
+* -text
+*.lean text eol=lf
+*.py text eol=lf
+*.tex text eol=lf
+*.md text eol=lf
+*.pdf binary

@@ -1,0 +1,12 @@
+Proof/.lake/
+__pycache__/
+*.pyc
+.venv/
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.xdv
+background/*.aux
+background/*.log
+background/*.out
+background/*.xdv
