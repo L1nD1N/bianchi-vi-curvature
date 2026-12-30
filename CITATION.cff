@@ -5,3 +5,6 @@ authors:
   - name: "L1nD1N"
   - name: "OpenAI Codex (AI co-author)"
 repository-code: "https://github.com/L1nD1N/bianchi-vi-curvature"
+license:
+  - MIT
+  - CC-BY-4.0

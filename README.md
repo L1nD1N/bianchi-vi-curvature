@@ -64,6 +64,8 @@ Compile the manuscript with `cd paper` and `tectonic paper.tex`. The tested Tect
 
 ## Attribution and distribution
 
-OpenAI Codex developed the mathematical argument, formalization and exposition, with additional work and review by Claude Opus 5.6 and Gemini Neon. See [Contributions and rights](CREDITS.md) for individual roles and reuse terms. The manuscripts and proofs are available for inspection. No separate reuse licence has been granted for the original materials.
+OpenAI Codex developed the mathematical argument, formalization and exposition, with additional work and review by Claude Opus 5.6 and Gemini Neon. See [Contributions and rights](CREDITS.md) for individual roles and reuse terms.
+
+Original Lean code, scripts and build configuration are licensed under the [MIT License](LICENSE). Both papers, including their LaTeX sources and PDFs, and the original research notes are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Lean and Mathlib are external dependencies under their respective Apache-2.0 licences. The manifest identifies upstream repositories and revisions. The package excludes third-party libraries, papers, model transcripts, toolchain binaries and build caches.

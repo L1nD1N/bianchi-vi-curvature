@@ -1,6 +1,6 @@
 # Contributions and rights
 
-**L1nD1N** directs the project and maintains this research repository. L1nD1N set the research scope, commissioned the collaborative investigation and controls decisions about distribution.
+**L1nD1N** directs the project and maintains this research repository. L1nD1N set the research scope, commissioned the collaborative investigation and authorized the licences below.
 
 **OpenAI Codex** is credited as AI co-author of both manuscripts.
 
@@ -16,6 +16,8 @@ The AI systems are acknowledged for their contributions. They are not listed as 
 
 ## Rights and reuse
 
-Research manuscripts and proof sources maintained by L1nD1N. All rights in the original materials are reserved by their respective holders to the extent applicable. Publication on GitHub grants no additional licence for the original code or text beyond the applicable platform terms. Please retain this contribution record and the manuscript attribution in any authorized copy, and obtain permission before external distribution or submission.
+The original Lean source code, verification scripts and build configuration are licensed under the [MIT License](LICENSE), copyright 2026 L1nD1N.
+
+Both manuscripts, including their LaTeX sources and PDFs, and the original research notes are licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including commercially. Credit L1nD1N, retain the attribution to OpenAI Codex as AI co-author, link to the [source](https://github.com/L1nD1N/bianchi-vi-curvature) and the licence, and indicate any changes.
 
 Prior work remains credited to its authors. Upstream software retains its own licence terms. [The dependency manifest](Proof/lake-manifest.json) identifies the external packages, and [the literature comparison](PRIOR_ART.md) identifies the mathematical sources. This notice makes no claim of ownership over mathematical facts, third-party work or provider names.
